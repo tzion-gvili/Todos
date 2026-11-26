@@ -164,6 +164,21 @@
         </div>
       </form>
     </div>
+      <div id="approvalModal" class="modal hidden">
+    <div class="modal-card" style="text-align:center">
+      <div style="font-size:54px; margin-bottom:6px">🔐</div>
+      <h2 style="margin-top:0">פתיחת פרויקט חדש</h2>
+      <p>כדי לפתוח לוח משימות חדש באפליקציה, שלחו לי הודעה קצרה ואאשר לכם את הקוד תוך רגע!</p>
+      <p class="muted" style="font-size:14px">המזהה שבחרתם: <b id="appCodeLabel" class="ltr"></b></p>
+      <div class="modal-actions" style="justify-content:center; flex-wrap:wrap">
+        <a id="appWaLink" class="btn wa-btn" href="#" target="_blank" rel="noopener">💬 שליחה בוואטסאפ</a>
+        <a class="btn secondary" href="tel:0525914007">📞 חיוג</a>
+        <a id="appMailLink" class="btn secondary" href="#">✉️ מייל</a>
+        <button type="button" id="closeApprovalBtn" class="btn secondary">סגירה</button>
+      </div>
+    </div>
+  
+
   </div>
 
   <div id="toast" class="toast"></div>
