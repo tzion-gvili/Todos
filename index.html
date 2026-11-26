@@ -102,11 +102,12 @@
     </section>
   </main>
 
+  <!-- אזור פרסומות מתחלפות מתוך ads.json -->
   <section id="adZone" class="ad-zone hidden">
     <div class="ad-label">📢 הודעות וחסויות</div>
     <div id="adCard" class="ad-card"></div>
     <div class="ad-progress"><i id="adBar"></i></div>
-    <div id="adDots" class="ad-dots"></div>
+    <div class="ad-dots" id="adDots"></div>
   </section>
 
   <div id="taskModal" class="modal hidden">
@@ -205,6 +206,7 @@
       done: 4
     };
 
+    // --- מנוע צלילים מתוקים ---
     let soundOn = localStorage.getItem('todo_sound') !== 'off';
     const soundBtn = document.getElementById('soundToggleBtn');
     soundBtn.textContent = soundOn ? '🔊' : '🔇';
@@ -245,6 +247,7 @@
       if (soundOn) sfx.pop();
     };
 
+    // --- שליפה מאנשי קשר ---
     const pickContactBtn = document.getElementById('pickContactBtn');
     pickContactBtn.onclick = async () => {
       sfx.pop();
@@ -275,6 +278,7 @@
       }
     };
 
+    // --- מנוע פרסומות מתוך ads.json ---
     async function initAds() {
       try {
         const res = await fetch('ads.json?t=' + Date.now());
@@ -339,6 +343,7 @@
     }
     initAds();
 
+    // --- חיבור ל-Firebase וניהול משימות ---
     let db = null;
     let unsubscribe = null;
     let currentProjectId = '';
@@ -392,8 +397,7 @@
 
     async function showApprovalModal(pid) {
       const key = await hashProjectId(pid);
-      const msg = `היי! אשמח לפתוח פרויקט חדש במשימות בכיף ⚡
-קוד אישור: ${key}`;
+      const msg = `היי! אשמח לפתוח פרויקט חדש במשימות בכיף ⚡\nקוד אישור: ${key}`;
       document.getElementById('appCodeLabel').textContent = pid;
       document.getElementById('appWaLink').href = `https://wa.me/972525914007?text=${encodeURIComponent(msg)}`;
       document.getElementById('appMailLink').href = `mailto:tziongvili@gmail.com?subject=${encodeURIComponent('אישור פתיחת פרויקט במשימות בכיף')}&body=${encodeURIComponent(msg)}`;
@@ -548,12 +552,9 @@
         lines.push(`${icon} ${topicTag}${t.title}${money}`);
       });
 
-      lines.push(`
-🔗 לכניסה ללוח המשותף:
-${window.location.href}`);
+      lines.push(`\n🔗 לכניסה ללוח המשותף:\n${window.location.href}`);
 
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('
-'))}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(waUrl, '_blank', 'noopener');
     };
 
@@ -581,8 +582,7 @@ ${window.location.href}`);
         ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
       });
 
-      const csvContent = '﻿' + [headers.join(','), ...rows].join('
-');
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
 
@@ -591,7 +591,7 @@ ${window.location.href}`);
       if (topicFilter === '__none__') {
         topicSuffix = '_ללא_נושא';
       } else if (topicFilter !== 'all') {
-        const cleanTopic = topicFilter.replace(/[\/:*?"<>|]/g, '').trim().replace(/\s+/g, '_');
+        const cleanTopic = topicFilter.replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '_');
         if (cleanTopic) topicSuffix = '_' + cleanTopic;
       }
 
