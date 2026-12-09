@@ -397,8 +397,7 @@
 
     async function showApprovalModal(pid) {
       const key = await hashProjectId(pid);
-      const msg = `היי! אשמח לפתוח פרויקט חדש במשימות בכיף ⚡
-קוד אישור: ${key}`;
+      const msg = `היי! אשמח לפתוח פרויקט חדש במשימות בכיף ⚡\nקוד אישור: ${key}`;
       document.getElementById('appCodeLabel').textContent = pid;
       document.getElementById('appWaLink').href = `https://wa.me/972525914007?text=${encodeURIComponent(msg)}`;
       document.getElementById('appMailLink').href = `mailto:tziongvili@gmail.com?subject=${encodeURIComponent('אישור פתיחת פרויקט במשימות בכיף')}&body=${encodeURIComponent(msg)}`;
@@ -572,11 +571,9 @@
         lines.push(`------------------`);
       });
 
-      lines.push(`🔗 לכניסה ללוח המשותף:
-${window.location.href}`);
+      lines.push(`🔗 לכניסה ללוח המשותף:\n${window.location.href}`);
 
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('
-'))}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(waUrl, '_blank', 'noopener');
     };
 
@@ -604,8 +601,7 @@ ${window.location.href}`);
         ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
       });
 
-      const csvContent = '﻿' + [headers.join(','), ...rows].join('
-');
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
 
@@ -614,7 +610,7 @@ ${window.location.href}`);
       if (topicFilter === '__none__') {
         topicSuffix = '_ללא_נושא';
       } else if (topicFilter !== 'all') {
-        const cleanTopic = topicFilter.replace(/[\/:*?"<>|]/g, '').trim().replace(/\s+/g, '_');
+        const cleanTopic = topicFilter.replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '_');
         if (cleanTopic) topicSuffix = '_' + cleanTopic;
       }
 
