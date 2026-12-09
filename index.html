@@ -524,7 +524,7 @@
       });
     }
 
-    document.getElementById('shareWaBtn').onclick = () => {
+        document.getElementById('shareWaBtn').onclick = () => {
       sfx.pop();
       const visibleTasks = getFilteredTasks();
       if (!visibleTasks.length) return showToast('אין משימות לשיתוף בתצוגה הנוכחית', '');
@@ -541,20 +541,39 @@
         `⚡ *סיכום פרויקט: ${currentProjectId}${topicHeader}*`,
         `📊 התקדמות: ${doneCount}/${visibleTasks.length} בוצעו`,
         `💰 עלות כוללת: ${totalCost.toLocaleString()} ₪ | שולם: ${totalDeposit.toLocaleString()} ₪ | יתרה: ${totalBalance.toLocaleString()} ₪`,
-        `------------------`
+        `==================`
       ];
 
       visibleTasks.forEach(t => {
         const icon = t.status === 'done' ? '✅' : (t.status === 'doing' ? '⚙️' : (t.status === 'waiting' ? '⏳' : '📌'));
-        const topicTag = (t.topic && topicFilter === 'all') ? `[${t.topic}] ` : '';
-        const rem = (Number(t.price) || 0) - (Number(t.deposit) || 0);
-        const money = rem > 0 ? ` (יתרה: ${rem.toLocaleString()} ₪)` : '';
-        lines.push(`${icon} ${topicTag}${t.title}${money}`);
+        const statusText = STATUS_LABELS[t.status] || t.status;
+        
+        lines.push(`${icon} *${t.title}* (${statusText})`);
+        
+        if (t.topic) lines.push(`   🏷️ נושא: ${t.topic}`);
+        
+        const price = Number(t.price) || 0;
+        const deposit = Number(t.deposit) || 0;
+        const rem = Math.max(0, price - deposit);
+        
+        if (price > 0 || deposit > 0) {
+          let moneyParts = [];
+          if (price > 0) moneyParts.push(`עלות: ${price.toLocaleString()} ₪`);
+          if (deposit > 0) moneyParts.push(`שולם: ${deposit.toLocaleString()} ₪`);
+          if (rem > 0) moneyParts.push(`יתרה: ${rem.toLocaleString()} ₪`);
+          lines.push(`   💰 ${moneyParts.join(' | ')}`);
+        }
+
+        if (t.phone) lines.push(`   📞 טלפון: ${t.phone}`);
+        if (t.desc) lines.push(`   📄 תיאור: ${t.desc}`);
+        if (t.notes) lines.push(`   📝 הערות: ${t.notes}`);
+        
+        lines.push(`------------------`);
       });
 
-      lines.push(`\n🔗 לכניסה ללוח המשותף:\n${window.location.href}`);
+      lines.push(`🔗 לכניסה ללוח המשותף:\n${window.location.href}`);
 
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+      const waUrl = `https://wa.me{encodeURIComponent(lines.join('\n'))}`;
       window.open(waUrl, '_blank', 'noopener');
     };
 
